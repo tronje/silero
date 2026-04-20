@@ -18,3 +18,10 @@ pub use options::{GraphOptimizationLevel, SampleRate, SessionOptions, SpeechOpti
 pub use session::BUNDLED_MODEL;
 pub use session::{BatchInput, Session};
 pub use stream::StreamState;
+
+// ensure exactly one TLS implementation feature is enabled
+#[cfg(all(feature = "tls-native", feature = "tls-rustls"))]
+compile_error!("Only one TLS implementation must be used: \"tls-native\" OR \"tls-rustls\"");
+
+#[cfg(not(any(feature = "tls-native", feature = "tls-rustls")))]
+compile_error!("One TLS implementation must be used: \"tls-native\" or \"tls-rustls\"");

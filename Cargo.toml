@@ -25,12 +25,25 @@ include = [
 ]
 
 [features]
-default = ["bundled"]
+default = ["bundled", "tls-native"]
 bundled = []
+tls-native = ["ort/tls-native"]
+tls-rustls = ["ort/tls-rustls"]
 
 [dependencies]
-ort = "2.0.0-rc.12"
 thiserror = "2"
+
+[dependencies.ort]
+version = "2.0.0-rc.12"
+default-features = false
+features = [
+  "api-24",
+  "copy-dylibs",
+  "download-binaries",
+  "ndarray",
+  "std",
+  "tracing",
+]
 
 [dev-dependencies]
 hound = "3"
