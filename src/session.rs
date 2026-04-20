@@ -90,6 +90,7 @@ impl Session {
   /// Create a session from an ONNX file at the given path with custom options.
   pub fn from_file_with_options(path: impl AsRef<Path>, options: SessionOptions) -> Result<Self> {
     let path = path.as_ref();
+    ort::set_api(ort_tract::api());
     let session = OrtSession::builder()?
       .with_optimization_level(options.optimization_level())
       .map_err(ort::Error::from)?
@@ -108,6 +109,7 @@ impl Session {
 
   /// Create a session from an ONNX model loaded in memory with custom options.
   pub fn from_memory_with_options(model_bytes: &[u8], options: SessionOptions) -> Result<Self> {
+    ort::set_api(ort_tract::api());
     let session = OrtSession::builder()?
       .with_optimization_level(options.optimization_level())
       .map_err(ort::Error::from)?

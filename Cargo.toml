@@ -29,8 +29,20 @@ default = ["bundled"]
 bundled = []
 
 [dependencies]
-ort = "2.0.0-rc.12"
+ort-tract = "0.3.0+0.22"
 thiserror = "2"
+
+[dependencies.ort]
+version = "2.0.0-rc.12"
+default-features = false
+features = [
+  "alternative-backend",
+  "api-24",
+  "copy-dylibs",
+  "ndarray",
+  "std",
+  "tracing",
+]
 
 [dev-dependencies]
 hound = "3"
